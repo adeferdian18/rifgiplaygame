@@ -1,0 +1,213 @@
+/* Rifgi Play Game — gaya "stiker" dari logo:
+   garis hitam tebal, bayangan keras, navy + oranye + tosca */
+:root{
+  --or:#FF9A1F;--red:#D42A1C;--navy:#1B2554;--navy2:#141B40;--teal:#40D6C3;--teal-ink:#0B2B28;
+  --lime:#C8F07A;--ink:#111111;--mut:#4B5563;--soft:#F4F5F8;--on-navy:#D6DBEA;--wa:#25D366;
+  --r:18px;--sh:6px 6px 0 var(--ink);--max:1200px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px)}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:21px}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(48px,7vw,88px) 0}
+.band.navy{background:var(--navy);color:#fff}
+.band.navy p,.band.navy .mut{color:var(--on-navy)}
+.band.soft{background:var(--soft)}
+.mut{color:var(--mut)}
+.eyebrow{display:inline-block;font:700 13px Inter,sans-serif;background:var(--teal);color:var(--teal-ink);border:2px solid var(--ink);border-radius:8px;padding:4px 10px;margin-bottom:14px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head p{max-width:60ch;margin:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px;border:2px solid var(--ink)}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border:3px solid var(--ink);border-radius:12px;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer;background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.or{background:var(--or)}
+.btn.wa{background:var(--wa)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* promo bar + header */
+.promo{background:var(--red);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.promo b{font-family:"Chakra Petch",sans-serif;letter-spacing:.02em}
+.promo a{color:#fff;font-weight:700}
+.site-h{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--ink)}
+.site-h .wrap{display:flex;align-items:center;gap:16px;min-height:72px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:52px;height:52px;border-radius:12px;border:2px solid var(--ink)}
+.brand b{font:700 20px/1 "Chakra Petch",sans-serif;display:block}
+.brand small{font-size:12px;color:var(--mut)}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px}
+.nav a:hover,.nav a[aria-current=page]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--or)}
+.menu-btn{display:none;min-height:44px;min-width:44px;border:3px solid var(--ink);border-radius:10px;background:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+@media(max-width:960px){
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:3px solid var(--ink);flex-direction:column;align-items:stretch;padding:8px max(4vw,16px) 16px}
+  .nav.open{display:flex}
+  .nav a{padding:14px 12px}
+  .h-wa{display:none}
+}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero p.lead{font-size:18px;color:var(--on-navy);max-width:52ch}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero-art{position:relative;aspect-ratio:4/5;max-height:560px;justify-self:center;width:100%;max-width:460px}
+.blob{position:absolute;background:var(--teal);border-radius:46% 54% 42% 58%/52% 44% 56% 48%}
+.hero-art .blob{inset:6% -8% -4% 8%}
+.hero-art img{position:relative;width:100%;height:100%;object-fit:cover;border:4px solid var(--ink);border-radius:28px;box-shadow:10px 10px 0 var(--ink)}
+.sticker{position:absolute;background:var(--or);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 14px;font:700 15px/1.2 Inter,sans-serif;box-shadow:4px 4px 0 var(--ink)}
+.sticker b{display:block;font:700 26px/1 "Chakra Petch",sans-serif}
+.hero-art .s1{left:-18px;bottom:40px;transform:rotate(-4deg)}
+.hero-art .s2{right:-10px;top:30px;background:var(--lime);transform:rotate(3deg)}
+.ratings{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.rating{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--on-navy)}
+.rating b{font:700 22px "Chakra Petch",sans-serif;color:#fff;margin-right:4px}
+.rating .st{color:var(--or)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:36px}.hero-art{max-width:380px}.hero-art .s1{left:-6px}.hero-art .s2{right:-4px}}
+
+/* kartu umum */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:22px;display:flex;flex-direction:column}
+.card p{color:var(--mut)}
+.card .num{font:700 15px "Chakra Petch",sans-serif;display:inline-block;border:2px solid var(--ink);border-radius:8px;padding:2px 8px;margin-bottom:12px;align-self:flex-start}
+.card .more{margin-top:auto;font-weight:700;text-decoration:none}
+.card .more:hover{text-decoration:underline}
+
+/* produk */
+.prod{padding:0;overflow:hidden}
+.prod .ph{position:relative;aspect-ratio:1;background:var(--soft);border-bottom:3px solid var(--ink)}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod .ph .noimg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:700 20px/1.15 "Chakra Petch",sans-serif;background:repeating-linear-gradient(45deg,#fff 0 14px,var(--soft) 14px 28px)}
+.badge{position:absolute;top:12px;left:12px;border:2px solid var(--ink);border-radius:8px;padding:3px 9px;font:700 12px Inter,sans-serif;background:var(--or)}
+.badge.BARU{background:var(--lime)}.badge.SECOND{background:var(--teal);color:var(--teal-ink)}
+.badge.habis{left:auto;right:12px;background:var(--red);color:#fff}
+.prod .bd{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font-size:18px;margin:0}
+.prod .cat{font-size:13px;color:var(--mut)}
+.prod .price{font:700 22px "Chakra Petch",sans-serif;color:var(--red);white-space:nowrap}
+.prod .price.ask{color:var(--navy);font-size:18px}
+.prod .act{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.prod .act .btn{flex:1}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--or);box-shadow:3px 3px 0 var(--ink)}
+.search{display:block;width:100%;max-width:420px;min-height:48px;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;font:16px Inter,sans-serif;margin-bottom:16px}
+.empty{padding:28px;text-align:center;border:3px dashed var(--ink);border-radius:var(--r)}
+
+/* harga rental */
+.price-card{position:relative}
+.price-card.hot{background:var(--or)}
+.price-card.hot p{color:var(--ink)}
+.price-card .tag{position:absolute;top:-14px;right:16px;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 10px;font:700 12px Inter,sans-serif}
+.price-row{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 16px}
+.price-row div{flex:1;min-width:120px;border:3px solid var(--ink);border-radius:14px;padding:10px 14px;background:#fff}
+.price-row b{display:block;font:700 34px/1 "Chakra Petch",sans-serif}
+.price-row span{font-size:14px;color:var(--mut)}
+
+/* form booking/servis */
+.form{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(18px,3vw,28px)}
+.field{margin-bottom:18px}
+.field>label,.field>.lbl{display:block;font-weight:700;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:9px 16px;border:2px solid var(--ink);border-radius:10px;background:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.opt[aria-pressed=true]{background:var(--or);box-shadow:3px 3px 0 var(--ink)}
+.inp{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;font:16px Inter,sans-serif;background:#fff}
+textarea.inp{min-height:110px;resize:vertical}
+.preview{background:var(--soft);border:2px dashed var(--ink);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:16px}
+.total{font:700 28px "Chakra Petch",sans-serif}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+
+/* langkah servis */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.step{border:3px solid #fff;border-radius:var(--r);padding:18px}
+.step b{display:block;font:700 34px "Chakra Petch",sans-serif;color:var(--or)}
+.step h3{font-size:19px;margin:6px 0}
+.step p{margin:0;font-size:15px}
+.list-chk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.list-chk li{border:2px solid var(--ink);border-radius:12px;padding:10px 14px 10px 44px;position:relative;background:#fff;font-weight:600}
+.list-chk li::before{content:"✓";position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:var(--teal-ink);font-size:13px;display:grid;place-items:center;border:2px solid var(--ink)}
+
+/* galeri */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gallery figure{margin:0;position:relative;aspect-ratio:4/5;border:3px solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;background:var(--or);border:2px solid var(--ink);border-radius:8px;padding:3px 10px;font:700 14px Inter,sans-serif}
+.gallery figure:nth-child(3n+2) figcaption{background:var(--teal);color:var(--teal-ink)}
+.gallery figure:nth-child(3n) figcaption{background:var(--lime)}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery figcaption{font-size:12px;left:8px;bottom:8px}}
+
+/* ulasan */
+.rev-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:stretch;margin-bottom:24px}
+.score{background:var(--navy);color:#fff;border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:24px}
+.score .big{font:700 72px/1 "Chakra Petch",sans-serif}
+.score .stars{color:var(--or);font-size:24px;letter-spacing:3px}
+.score ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;color:var(--on-navy);font-size:15px}
+.quote{background:var(--or)}
+.quote p{color:var(--ink);font:700 clamp(24px,3vw,32px)/1.2 "Chakra Petch",sans-serif;margin:8px 0 12px}
+.quote small{font-weight:600}
+.rev{font-size:15px}
+.rev small{display:block;margin-top:auto;font-weight:600;color:var(--ink)}
+.stars-s{color:#E08900;letter-spacing:2px}
+@media(max-width:820px){.rev-top{grid-template-columns:minmax(0,1fr)}}
+
+/* cabang */
+.branch{padding:0;overflow:hidden}
+.branch img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:3px solid var(--ink)}
+.branch .bd{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.branch .focus{align-self:flex-start;background:var(--teal);color:var(--teal-ink);border:2px solid var(--ink);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700}
+.branch .btns{margin-top:auto;padding-top:10px}
+.branch dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:6px 0;font-size:15px}
+.branch dt{font-weight:700}.branch dd{margin:0;color:var(--mut)}
+
+/* faq */
+details{border:3px solid var(--ink);border-radius:14px;padding:14px 18px;background:#fff;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details p{margin:10px 0 0;color:var(--mut)}
+
+/* cta strip */
+.cta{background:var(--or);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:clamp(22px,4vw,40px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{margin:0}
+.cta p{margin:6px 0 0}
+
+/* footer */
+.site-f{background:var(--navy2);color:var(--on-navy);padding:48px 0 96px;font-size:15px}
+.site-f .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.site-f h3{color:#fff;font-size:18px}
+.site-f a{color:#fff}
+.site-f ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.site-f .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding-top:20px;font-size:13px}
+
+/* tombol WA melayang */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px;background:var(--wa);color:var(--ink);border:3px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);padding:12px 18px;font-weight:700;text-decoration:none}
+.wa-float svg{width:24px;height:24px;flex:none}
+@media(max-width:480px){.wa-float span{display:none}.wa-float{padding:14px}}
+
+/* halaman dalam */
+.page-hero{background:var(--navy);color:#fff;padding:48px 0 52px;position:relative;overflow:hidden}
+.page-hero p{color:var(--on-navy);max-width:60ch;font-size:17px}
+.page-hero .blob{width:340px;height:340px;right:-90px;top:-80px}
+.page-hero .wrap{position:relative}
+.crumb{font-size:14px;color:var(--on-navy);margin-bottom:10px}
+.crumb a{color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.photo{border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);width:100%;object-fit:cover}
+.konfirmasi{font-size:13px;color:var(--mut);font-style:italic}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}

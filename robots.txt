@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adeferdian18.github.io/rifgiplaygame/sitemap.xml

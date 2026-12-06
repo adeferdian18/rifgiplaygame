@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reseller & Grosir Konsol PlayStation — Rifgi Play Game Samarinda</title>
+<meta name="description" content="Jadi reseller konsol dan aksesoris PlayStation bersama Rifgi Play Game Samarinda. Harga partai, konsultasi untuk reseller, kirim ke seluruh Indonesia.">
+<meta property="og:title" content="Reseller & Grosir — Rifgi Play Game">
+<meta property="og:image" content="https://adeferdian18.github.io/rifgiplaygame/assets/img/rak-stok.jpg">
+<meta name="theme-color" content="#1B2554">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="canonical" href="https://adeferdian18.github.io/rifgiplaygame/reseller.html">
+<meta property="og:url" content="https://adeferdian18.github.io/rifgiplaygame/reseller.html">
+</head>
+<body data-page="reseller">
+<div id="site-header"></div>
+<main id="main">
+<section class="page-hero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Beranda</a> / Reseller</div>
+    <h1>Reseller &amp; grosir</h1>
+    <p>Punya toko game atau mau mulai jualan konsol? Ambil barang dari kami dengan harga partai dan dapatkan pendampingan untuk reseller.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="grid g3">
+      <article class="card"><span class="num" style="background:var(--or)">01</span><h3>Harga partai</h3><p>Harga khusus untuk pembelian dalam jumlah banyak: konsol, stik, aksesoris, dan sparepart.</p></article>
+      <article class="card"><span class="num" style="background:var(--teal)">02</span><h3>Konsultasi reseller</h3><p>Bantuan memilih barang yang laku, cara cek kondisi unit second, dan info aktivasi.</p></article>
+      <article class="card"><span class="num" style="background:var(--lime)">03</span><h3>Kirim se-Indonesia</h3><p>Pengiriman ke luar kota, termasuk lewat Shopee Rifgi Play Game SMD.</p></article>
+    </div>
+  </div>
+</section>
+<section class="band soft">
+  <div class="wrap two">
+    <form class="form" id="rs-form" onsubmit="return false">
+      <h2 style="font-size:30px">Daftar reseller via WhatsApp</h2>
+      <div class="field"><label for="rs-name">Nama / nama toko</label><input class="inp" id="rs-name" autocomplete="organization"></div>
+      <div class="field"><label for="rs-kota">Kota</label><input class="inp" id="rs-kota" autocomplete="address-level2"></div>
+      <div class="field"><label for="rs-minat">Barang yang diminati</label><input class="inp" id="rs-minat" placeholder="mis. PS4 second, stik, sparepart"></div>
+      <p class="preview" id="rs-preview" aria-live="polite"></p>
+      <a class="btn wa" id="rs-go" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+      <p class="note">Syarat dan minimal order dijelaskan admin lewat WhatsApp.</p>
+    </form>
+    <img class="photo" src="assets/img/rak-stok.jpg" alt="Rak berisi stok konsol dan game" loading="lazy" width="675" height="1200" style="max-height:560px">
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/produk.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function(){
+  var g=function(i){return document.getElementById(i)};
+  function upd(){
+    var n=g('rs-name').value.trim(),k=g('rs-kota').value.trim(),m=g('rs-minat').value.trim();
+    var t='Halo Rifgi Play Game, saya mau daftar reseller.'+(n?' Nama: '+n+'.':'')+(k?' Kota: '+k+'.':'')+(m?' Minat: '+m+'.':'')+' Mohon info syarat dan harga partainya.';
+    g('rs-preview').textContent='"'+t+'"';g('rs-go').href='https://wa.me/'+window.RPG.waUtama+'?text='+encodeURIComponent(t);
+  }
+  ['rs-name','rs-kota','rs-minat'].forEach(function(i){g(i).addEventListener('input',upd)});upd();
+})();
+</script>
+</body>
+</html>
